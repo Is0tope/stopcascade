@@ -12,15 +12,21 @@ The simulation contains the following components:
 This code is a demo. It does not have tests, and it is definitely **not for use in production**.
 
 For more information, please read the [associated blog post](https://machow.ski/posts/scamwicks-and-stop-cascades/).
+
 ## Building / Running
-To build:
 
-    yarn install
-    yarn build
+To install dependencies (uses `pnpm` with a 7-day release cooldown configured in `pnpm-workspace.yaml`):
 
-To run the simulation:
+    pnpm install
 
-  1. Build the application as above
-  2. Open the below HTML file in a web browser
+To run the development server:
 
-    ./dist/index.html
+    pnpm dev
+
+To build for production:
+
+    pnpm build
+
+To preview the production build locally:
+
+    pnpm preview

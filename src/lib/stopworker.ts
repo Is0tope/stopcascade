@@ -63,21 +63,21 @@ export class StopWorker {
 
     trigger(price: number) {
         if(!this.inactiveBuys.isEmpty()){
-            let top = <StopOrder>this.inactiveBuys.front()
+            let top = this.inactiveBuys.front() as unknown as StopOrder
             while(price >= top.stopPrice){
                 console.log(`Triggering ${Side[top.side]} order at ${top.stopPrice.toLocaleString()}`)
-                this.activatedOrders.push(<StopOrder>this.inactiveBuys.dequeue())
+                this.activatedOrders.push(this.inactiveBuys.dequeue() as unknown as StopOrder)
                 if(this.inactiveBuys.isEmpty()) break
-                top = <StopOrder>this.inactiveBuys.front()
+                top = this.inactiveBuys.front() as unknown as StopOrder
             }
         }
         if(!this.inactiveSells.isEmpty()){
-            let top = <StopOrder>this.inactiveSells.front()
+            let top = this.inactiveSells.front() as unknown as StopOrder
             while(price <= top.stopPrice){
                 console.log(`Triggering ${Side[top.side]} order at ${top.stopPrice.toLocaleString()}`)
-                this.activatedOrders.push(<StopOrder>this.inactiveSells.dequeue())
+                this.activatedOrders.push(this.inactiveSells.dequeue() as unknown as StopOrder)
                 if(this.inactiveBuys.isEmpty()) break
-                top = <StopOrder>this.inactiveSells.front()
+                top = this.inactiveSells.front() as unknown as StopOrder
             }
         }
     }
@@ -105,8 +105,8 @@ export class StopWorker {
     getStopLevels(): Map<number,StopLevel> {
         const dict = new Map<number,StopLevel>()
         for(const sd of [this.inactiveBuys,this.inactiveSells]){
-            for(let o of sd.toArray()){
-                o = <StopOrder>o
+            for(const raw of sd.toArray()){
+                const o = raw as unknown as StopOrder
                 if(dict.has(o.stopPrice)){
                     dict.get(o.stopPrice)!.inactive += o.size
                 } else {
