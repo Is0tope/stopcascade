@@ -56,12 +56,12 @@ export class OrderBook {
 
     bestBid(): number {
         if(this.bids.isEmpty()) return -Infinity
-        return (<Order>this.bids.front()).price
+        return (this.bids.front() as unknown as Order).price
     }
 
     bestAsk(): number {
         if(this.asks.isEmpty()) return Infinity
-        return (<Order>this.asks.front()).price
+        return (this.asks.front() as unknown as Order).price
     }
 
     newOrder(args: NewOrderArgs): Execution[] {
@@ -81,7 +81,7 @@ export class OrderBook {
         // If we are aggressive, match against opposite side
         const oppositeSide = isBuy ? this.asks : this.bids
         if(aggressive && !oppositeSide.isEmpty()){
-            let oppositeOrder = <Order>oppositeSide.front()
+            let oppositeOrder = oppositeSide.front() as unknown as Order
             while(  order.size > 0 && 
                     (isBuy ? oppositeOrder.price <= order.price : oppositeOrder.price >= order.price) && 
                     !oppositeSide.isEmpty()
@@ -90,7 +90,7 @@ export class OrderBook {
                 if(oppositeOrder.size === 0){
                     oppositeSide.dequeue()
                     if(oppositeSide.isEmpty()) break
-                    oppositeOrder = <Order>oppositeSide.front()
+                    oppositeOrder = oppositeSide.front() as unknown as Order
                 }
             }
         }
@@ -147,8 +147,8 @@ export class OrderBook {
 
     getBidL2(): Map<number,number> {
         const bidDict = new Map<number,number>()
-        for(let o of this.bids.toArray()){
-            o = <Order>o
+        for(const raw of this.bids.toArray()){
+            const o = raw as unknown as Order
             let size = bidDict.has(o.price) ? bidDict.get(o.price)! + o.size : o.size
             bidDict.set(o.price,size)
         }
@@ -157,8 +157,8 @@ export class OrderBook {
 
     getAskL2(): Map<number,number> {
         const askDict = new Map<number,number>()
-        for(let o of this.asks.toArray()){
-            o = <Order>o
+        for(const raw of this.asks.toArray()){
+            const o = raw as unknown as Order
             let size = askDict.has(o.price) ? askDict.get(o.price)! + o.size : o.size
             askDict.set(o.price,size)
         }

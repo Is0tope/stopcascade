@@ -14,7 +14,7 @@ export interface NewSimulationArgs {
     marketMakerOrderSize?: number
     marketMakerOrderRate?: number
     marketMakerAggression?: number
-    markPrice: number
+    markPrice?: number
     tickSize?: number
     maxPrice?: number
     minPrice?: number
